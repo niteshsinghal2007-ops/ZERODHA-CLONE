@@ -1,13 +1,72 @@
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  color: #424242;
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+.nav-link {
+  margin-right: 40px;
+}
+a {
+  text-decoration: none;
+  font-weight: 500;
+  color: rgb(56, 126, 209);
+}
+.col-3 a {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: black;
+  opacity: 0.7;
+}
+.footer-links a {
+  color: black;
+  opacity: 0.7;
+}
+p {
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  margin-top: 1rem;
+  font-weight: 400;
+}
+button {
+  width: 20%;
+  margin: 0 auto;
+  padding: 0.5rem;
+  font-size: 1.25rem;
+}
+.ticket:hover {
+  background-color: black !important;
+}
+.quickLinks li:hover a {
+  color: #424242;
+}
+.accordion li {
+  color: #397dd0;
+}
+.accordion-item {
+  margin-bottom: 1rem;
+  border: 0.8px solid rgb(238, 238, 238) !important;
+}
+.accordion-body {
+  line-height: 3rem;
+}
+.accordion-item:hover {
+  transform: translate(-4px, -4px);
+  transition: transform 0.25s ease-in-out;
+}
+.accordion-item > .d-flex {
+  height: 70px;
+}
+.accordion-item > .d-flex > .d-flex {
+  height: inherit;
 }
