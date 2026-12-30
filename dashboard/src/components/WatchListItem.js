@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { Tooltip, Grow } from "@mui/material";
+import GeneralContext from "./GeneralContext";
 import { BarChartOutlined, MoreHoriz } from "@mui/icons-material";
 import { KeyboardArrowDown, KeyboardArrowUp, Watch } from "@mui/icons-material";
 function WatchListItem({ stock, key }) {
@@ -31,7 +32,15 @@ function WatchListItem({ stock, key }) {
     </li>
   );
 }
+
 const WatchListActions = ({ uid }) => {
+  // This gives you access to the functions provided by GeneralContextProvider.
+  const generalContext = useContext(GeneralContext);
+
+  const handleBuyClick = () => {
+    console.log("clicked");
+    generalContext.openBuyWindow(uid);
+  };
   return (
     <span className="actions">
       <span style={{ display: "flex" }}>
@@ -43,6 +52,7 @@ const WatchListActions = ({ uid }) => {
           slotProps={{
             transition: { timeout: 1000 },
           }}
+          onClick={handleBuyClick}
         >
           <button className="buy">Buy</button>
         </Tooltip>
