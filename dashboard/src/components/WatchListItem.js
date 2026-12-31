@@ -40,6 +40,10 @@ const WatchListActions = ({ uid }) => {
   const handleBuyClick = () => {
     generalContext.openBuyWindow(uid);
   };
+  const handleSellClick = () => {
+    generalContext.openSellWindow(uid);
+  };
+
   return (
     <span className="actions">
       <span style={{ display: "flex" }}>
@@ -63,6 +67,7 @@ const WatchListActions = ({ uid }) => {
           slotProps={{
             transition: { timeout: 1000 },
           }}
+          onClick={handleSellClick}
         >
           <button className="sell">Sell</button>
         </Tooltip>
