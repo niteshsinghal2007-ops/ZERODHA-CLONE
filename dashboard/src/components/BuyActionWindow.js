@@ -1,26 +1,62 @@
 import React, { useState, useContext } from "react";
-import { Link } from "react-router-dom";
 import GeneralContext from "./GeneralContext";
-
+import { Link } from "react-router-dom";
 import "./BuyActionWindow.css";
-
-const BuyActionWindow = ({ uid }) => {
+import axios from "axios";
+function BuyActionWindow({ uid }) {
+  const [stockQty, setstockQty] = useState(1);
+  const [stockPrice, setstockPrice] = useState(0.0);
   const generalContext = useContext(GeneralContext);
-  const handleCancelClick = () => {
-    GeneralContext.closeBuyWindow();
-  };
 
+  const handleBuyClick = (event) => {
+    console.log(event.target);
+    // Sending POST request to /new order Or backend.
+    axios
+      .post("http://localhost:3002/newOrder", {
+        name: uid,
+        qty: stockQty,
+        price: stockPrice,
+        mode: "Buy",
+      })
+      .then((res) => {
+        console.log("Success ", res.data);
+      })
+      .catch((err) => {
+        console.log("error ", err);
+      });
+    generalContext.closeBuyWindow();
+  };
+  const handleCancelClick = () => {
+    generalContext.closeBuyWindow();
+  };
   return (
     <div className="container" id="buy-window" draggable="true">
       <div className="regular-order">
         <div className="inputs">
           <fieldset>
             <legend>Qty.</legend>
-            <input type="number" name="qty" id="qty" />
+            <input
+              type="number"
+              name="qty"
+              id="qty"
+              value={stockQty}
+              onChange={(event) => {
+                setstockQty(event.target.value);
+              }}
+            />
           </fieldset>
           <fieldset>
             <legend>Price</legend>
-            <input type="number" name="price" id="price" step="0.05" />
+            <input
+              type="number"
+              name="price"
+              id="price"
+              step="0.05"
+              onChange={(event) => {
+                setstockPrice(event.target.value);
+              }}
+              value={stockPrice}
+            />
           </fieldset>
         </div>
       </div>
@@ -28,14 +64,16 @@ const BuyActionWindow = ({ uid }) => {
       <div className="buttons">
         <span>Margin required ₹140.65</span>
         <div>
-          <Link className="btn btn-blue">Buy</Link>
-          <Link to="" className="btn btn-grey" onClick={handleCancelClick}>
+          <Link className="btn btn-blue" onClick={handleBuyClick}>
+            Buy
+          </Link>
+          <Link className="btn btn-grey" onClick={handleCancelClick}>
             Cancel
           </Link>
         </div>
       </div>
     </div>
   );
-};
+}
 
 export default BuyActionWindow;

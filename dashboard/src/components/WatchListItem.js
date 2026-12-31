@@ -38,7 +38,6 @@ const WatchListActions = ({ uid }) => {
   const generalContext = useContext(GeneralContext);
 
   const handleBuyClick = () => {
-    console.log("clicked");
     generalContext.openBuyWindow(uid);
   };
   return (

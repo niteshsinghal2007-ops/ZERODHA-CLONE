@@ -3,7 +3,7 @@ const { Schema } = require("mongoose");
 const OrdersSchema = new Schema({
   name: String,
   qty: Number,
-  price: number,
+  price: Number,
   mode: String,
 });
 
