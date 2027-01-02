@@ -49,3 +49,17 @@ app.post("/newOrder", async (req, res) => {
   console.log("result = ", result);
   res.send("Order successsful");
 });
+// New sell order creation
+app.post("/sellItem", async (req, res) => {
+  console.log("req.body = ", req.body);
+  let { name, qty, price, mode } = req.body;
+  // await OrdersModel.deleteMany({});
+  let result = await OrdersModel.insertOne({
+    name,
+    qty,
+    price,
+    mode,
+  });
+  console.log("result = ", result);
+  res.send("Order successsful");
+});
