@@ -63,3 +63,47 @@ app.post("/sellItem", async (req, res) => {
   console.log("result = ", result);
   res.send("Order successsful");
 });
+// Update Holding
+app.patch("/updateHolding", async (req, res) => {
+  try {
+    let { name, qty: buyingQty, price: buyingPrice } = req.body;
+    let holding = await HoldingsModel.findOne({ name: name });
+    // console.log(holding);
+    let previousClose = 100; // dummy value
+    if (holding) {
+      // console.log("holding exist.");
+      let avg =
+        (buyingQty * buyingPrice + holding.qty * holding.avg) /
+        (holding.qty + Number(buyingQty));
+      let net = ((buyingPrice - avg) / avg) * 100;
+      let day = ((buyingPrice - previousClose) / previousClose) * 100;
+      let result = await HoldingsModel.updateOne(
+        { name: name },
+        {
+          $inc: { qty: Number(buyingQty) },
+          $set: {
+            avg: avg,
+            price: buyingPrice,
+            net: net,
+            day: day,
+          },
+        },
+      );
+    } else {
+      // Create  new holding
+      // console.log("Holding Does not exist.");
+      const avg = (buyingQty * buyingPrice) / Number(buyingQty);
+      let result = await HoldingsModel.insertOne({
+        name,
+        qty: buyingQty,
+        price: buyingPrice,
+        avg: avg,
+        net: ((buyingPrice - avg) / avg) * 100,
+        day: ((buyingPrice - previousClose) / previousClose) * 100,
+      });
+    }
+  } catch (err) {
+    console.log("err = ", err);
+  }
+  res.send("Order Updated");
+});

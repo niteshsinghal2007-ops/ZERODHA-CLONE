@@ -6,11 +6,13 @@ const GeneralContext = React.createContext({
   closeBuyWindow: () => {},
   openSellWindow: (uid) => {},
   closeSellWindow: () => {},
+  refreshHoldings: () => {},
 });
 
 function GeneralContextProvider(props) {
   const [isBuyWindowOpen, setisBuyWindowOpen] = useState(false);
   const [isSellWindowOpen, setisSellWindowOpen] = useState(false);
+  const [isHoldingRefreshed, setisHoldingRefreshed] = useState(0);
   const [selectedStockName, setselectedStockName] = useState("");
   function handleOpenBuyWindow(uid) {
     setisBuyWindowOpen(true);
@@ -28,6 +30,10 @@ function GeneralContextProvider(props) {
     setisSellWindowOpen(false);
     setselectedStockName("");
   }
+  function holdingRefresh() {
+    setisHoldingRefreshed((prev) => prev + 1); //This increments the state by 1. Since the provider shares this state through value, Holdings.js receives the updated value through useContext(). Since this state is passed as a. Argument in a use context in holdings.Js, so on state change the holding.Js will rerender.
+    console.log(" Refresh function called");
+  }
   return (
     <GeneralContext.Provider
       value={{
@@ -35,6 +41,8 @@ function GeneralContextProvider(props) {
         closeBuyWindow: handleCloseBuyWindow,
         openSellWindow: handleOpenSellWindow,
         closeSellWindow: handleCloseSellWindow,
+        refreshHoldings: holdingRefresh,
+        isHoldingRefreshed: isHoldingRefreshed,
       }}
     >
       {props.children}

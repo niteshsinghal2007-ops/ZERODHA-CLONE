@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import GeneralContext from "./GeneralContext";
 import { Link } from "react-router-dom";
 import "./BuyActionWindow.css";
@@ -7,25 +7,28 @@ function BuyActionWindow({ uid }) {
   const [stockQty, setstockQty] = useState(1);
   const [stockPrice, setstockPrice] = useState(0.0);
   const generalContext = useContext(GeneralContext);
-
-  const handleBuyClick = (event) => {
+  const handleBuyClick = async (event) => {
     console.log(event.target);
     // Sending POST request to /new order Or backend.
-    axios
-      .post("http://localhost:3002/newOrder", {
-        name: uid,
-        qty: stockQty,
-        price: stockPrice,
-        mode: "Buy",
-      })
-      .then((res) => {
-        console.log("Success ", res.data);
-      })
-      .catch((err) => {
-        console.log("error ", err);
-      });
+    await axios.post("http://localhost:3002/newOrder", {
+      name: uid,
+      qty: stockQty,
+      price: stockPrice,
+      mode: "Buy",
+    });
+    await axios.patch("http://localhost:3002/updateHolding", {
+      name: uid,
+      qty: stockQty,
+      price: stockPrice,
+      mode: "Buy",
+    });
+    generalContext.refreshHoldings(); //generalContext.refreshHoldings(); Calls the function in GeneralContextProvider,which increments the holding refresh state by 1.
     generalContext.closeBuyWindow();
   };
+
+  // const updateHoldings = async (uid) => {
+  //   let allHoldings = HoldingsModel.find({ uid });
+  // };
   const handleCancelClick = () => {
     generalContext.closeBuyWindow();
   };
