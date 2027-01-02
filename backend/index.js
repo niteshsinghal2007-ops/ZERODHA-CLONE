@@ -63,7 +63,7 @@ app.post("/sellItem", async (req, res) => {
   console.log("result = ", result);
   res.send("Order successsful");
 });
-// Update Holding
+// Update Holding(buy)
 app.patch("/updateHolding", async (req, res) => {
   try {
     let { name, qty: buyingQty, price: buyingPrice } = req.body;
@@ -106,4 +106,25 @@ app.patch("/updateHolding", async (req, res) => {
     console.log("err = ", err);
   }
   res.send("Order Updated");
+});
+// UPdate holdings (sell)
+app.patch("/updateHoldingsSell", async (req, res) => {
+  const previousClose = 100;
+  let { name, qty: sellingQty } = req.body;
+  let holding = await HoldingsModel.findOne({ name: name });
+  if (holding) {
+    if (sellingQty > holding.qty) {
+      return res.status(400).send("Insufficient quantity");
+    }
+    console.log("holding = ", holding);
+    let result = await HoldingsModel.updateOne(
+      { name: name },
+      {
+        $inc: { qty: -Number(sellingQty) },
+      },
+    );
+    res.send(" Order updated");
+  } else {
+    res.send(" You can't sell this holding because you have not bought it");
+  }
 });

@@ -9,21 +9,21 @@ function SellActionWindow({ uid }) {
   };
   const [stockQty, setstockQty] = useState(1);
   const [stockPrice, setstockPrice] = useState(0.0);
-  const handleSellClick = () => {
+  const handleSellClick = async () => {
     // Sending POST request to /sellItem or backend.
-    axios
-      .post("http://localhost:3002/sellItem", {
-        name: uid,
-        qty: stockQty,
-        price: stockPrice,
-        mode: "Sell",
-      })
-      .then((res) => {
-        console.log("Success ", res.data);
-      })
-      .catch((err) => {
-        console.log("error ", err);
-      });
+    await axios.post("http://localhost:3002/sellItem", {
+      name: uid,
+      qty: stockQty,
+      price: stockPrice,
+      mode: "Sell",
+    });
+    await axios.patch("http://localhost:3002/updateHoldingsSell", {
+      name: uid,
+      qty: stockQty,
+      price: stockPrice,
+      mode: "Sell",
+    });
+    generalContext.refreshHoldings();
     generalContext.closeSellWindow();
   };
   return (
